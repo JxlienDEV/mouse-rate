@@ -79,23 +79,22 @@ std::vector<Report> measure(int seconds) {
     const double endUs = seconds * 1000000.0;
     double timeUs = 0;
     while (timeUs < endUs) {
-        MSG message;
-        const bool hasMessage = PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE) != FALSE;
+        // Sleep until the next message arrives or the time is over.
+        const DWORD remainingMs = static_cast<DWORD>((endUs - timeUs) / 1000) + 1;
+        MsgWaitForMultipleObjects(0, nullptr, FALSE, remainingMs, QS_ALLINPUT);
 
-        // Take the time first, so the work below does not count.
+        // Reports that were waiting together all get this one time. A new time
+        // for each of them would measure how fast this program works.
         QueryPerformanceCounter(&now);
         timeUs = (now.QuadPart - start.QuadPart) * 1000000.0 / frequency.QuadPart;
 
-        if (hasMessage) {
+        MSG message;
+        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
             if (message.message == WM_INPUT) {
                 addMovement(reinterpret_cast<HRAWINPUT>(message.lParam), timeUs, reports);
             }
             // Windows frees the data of the report here.
             DispatchMessageW(&message);
-        } else if (timeUs < endUs) {
-            // Sleep until the next message arrives or the time is over.
-            const DWORD remainingMs = static_cast<DWORD>((endUs - timeUs) / 1000) + 1;
-            MsgWaitForMultipleObjects(0, nullptr, FALSE, remainingMs, QS_ALLINPUT);
         }
     }
     return reports;

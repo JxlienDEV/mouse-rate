@@ -7,7 +7,7 @@
 const std::vector<int> standardRates = {125, 250, 500, 1000, 2000, 4000, 8000};
 
 // Even at 8000 Hz there are 125 us between two reports. Reports that are much
-// closer were waiting together and were handed over at the same moment.
+// closer, or have the same time, were handed over at the same moment.
 const double sameMomentUs = 30;
 
 // The slowest standard rate has 8 ms between two reports. After 20 ms without

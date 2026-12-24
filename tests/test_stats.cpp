@@ -73,6 +73,21 @@ void testReportsAtTheSameMoment() {
     CHECK(isNear(stats.averageHz, 8000));
 }
 
+void testReportsWithTheSameTime() {
+    // A 4000 Hz mouse, 4 reports were waiting each time the program woke up.
+    std::vector<double> times;
+    for (int group = 0; group < 101; group++) {
+        for (int i = 0; i < 4; i++) {
+            times.push_back(group * 1000.0);
+        }
+    }
+    const std::vector<double> intervals = reportIntervals(times);
+    const Stats stats = calculateStats(intervals);
+    CHECK(intervals.size() == 400);
+    CHECK(isNear(stats.typicalHz, 4000));
+    CHECK(isNear(stats.averageHz, 4000));
+}
+
 void testIrregularIntervals() {
     // 80 intervals of 1 ms and 20 of 3 ms: 100 reports in 140 ms.
     std::vector<double> times = {0};
@@ -129,6 +144,7 @@ int main() {
     testPauseIsLeftOut();
     testPauseBeforeAGroupIsLeftOut();
     testReportsAtTheSameMoment();
+    testReportsWithTheSameTime();
     testIrregularIntervals();
     testNoIntervals();
     testMiceAreNotMixed();

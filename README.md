@@ -63,12 +63,12 @@ The real rate of the mouse can be higher, see the README.
 ## How it measures
 
 1. An invisible window asks Windows for the reports of all mice (Raw Input).
-2. Each report with movement gets a time from the high-resolution clock of Windows (`QueryPerformanceCounter`).
+2. When reports arrive, the program reads the high-resolution clock of Windows (`QueryPerformanceCounter`) once and gives this time to all reports that are waiting.
 3. Only the mouse with the most reports counts. The reports of two mice are never mixed.
 4. Gaps of more than 20 ms are pauses in the movement and are left out.
 5. The typical rate comes from the median, the interval in the middle when all are sorted by length. A few long intervals do not change it, but they do lower the average.
 
-The time says when the program received the report, not when the mouse sent it. At high rates Windows can hand over several reports at the same moment. Reports less than 0.03 ms apart are therefore treated as one group, and the time since the previous group is divided equally between them. The rate stays correct that way, but how regular the reports inside a group were is lost. For 4000 and 8000 Hz, "Regular" and the histogram say more about the PC than about the mouse.
+The time says when the program received the report, not when the mouse sent it. At high rates several reports can be waiting at the same moment. Reports with the same time, or less than 0.03 ms apart, are treated as one group, and the time since the previous group is divided equally between them. How regular the reports inside a group were is lost. On a very busy PC a group can also be split, and then the typical rate is too high. If it is far above the average rate, do not trust it and measure again. For 4000 and 8000 Hz, "Regular" and the histogram say more about the PC than about the mouse.
 
 The program reads movement only. It ignores buttons and the wheel, does not read the keyboard, writes no files and does not use the network.
 
