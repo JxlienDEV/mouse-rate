@@ -6,9 +6,7 @@ A small Windows console program that measures how many times per second a mouse 
 
 The box of a mouse may say 1000 Hz, but the setting in its software, a wireless connection or Windows can lower that. mouse-rate counts the reports that really reach a program.
 
-**On Windows 11 the result can be too low.** Windows 11 [limits how many mouse messages background programs get](https://blogs.windows.com/windowsdeveloper/2023/05/26/delivering-delightful-performance-for-more-than-one-billion-users-worldwide/), and mouse-rate counts as one, because its window is invisible and never has the focus.
-
-**A result near 125 Hz on Windows 11 is usually this limit and says nothing about the mouse.** Microsoft does not give a number in that post. On the one Windows 11 PC where this was checked, almost all reports arrived about 8 ms apart, which is 125 Hz, although the cursor moved much more often. A 1000 Hz mouse can therefore be shown as 125 Hz. The program prints a note next to such a result.
+While it measures, a small window has to stay in front. My first version ran without a window and showed about 125 Hz on Windows 11, although the cursor moved much more often. The reason is that Windows 11 [limits how many mouse messages background programs get](https://blogs.windows.com/windowsdeveloper/2023/05/26/delivering-delightful-performance-for-more-than-one-billion-users-worldwide/).
 
 ## Build
 
@@ -31,7 +29,7 @@ In the same PowerShell window, still in the `mouse-rate` folder:
 .\build\Release\mouse-rate.exe --seconds 10
 ```
 
-`--seconds` is optional and takes a number from 1 to 60. Without it the program measures for 5 seconds. Move the mouse quickly in circles during that time. A mouse only sends a report when it has moved, so slow movement gives a lower rate.
+`--seconds` is optional and takes a number from 1 to 60. Without it the program measures for 5 seconds. A small window opens, and the measurement starts as soon as it is in front. Move the mouse quickly in circles until the window closes. A mouse only sends a report when it has moved, so slow movement gives a lower rate.
 
 Example of the output. The numbers are made up to show the format, they are not a measurement:
 
@@ -52,21 +50,18 @@ Intervals, sorted by the closest standard rate:
  2000 Hz (0.500 ms)   0.5 %
  4000 Hz (0.250 ms)   0.0 %
  8000 Hz (0.125 ms)   0.0 %
-
-Windows 11 can slow down reports for background programs like this one.
-The real rate of the mouse can be higher, see the README.
 ```
 
 | Exit code | Meaning |
 |---|---|
 | 0 | The measurement worked |
-| 1 | Too few reports, the mouse was not moved enough |
+| 1 | No result, because the mouse was not moved enough or the window was not in front |
 | 2 | Wrong arguments |
 | 3 | Windows did not allow the program to receive mouse reports |
 
 ## How it measures
 
-1. An invisible window asks Windows for the reports of all mice (Raw Input).
+1. A small window in front asks Windows for the reports of all mice (Raw Input). If another window comes to the front, the measurement stops without a result.
 2. When reports arrive, the program reads the high-resolution clock of Windows (`QueryPerformanceCounter`) once and gives this time to all reports that are waiting.
 3. Only the mouse with the most reports counts. The reports of two mice are never mixed.
 4. Gaps of more than 20 ms are pauses in the movement and are left out.
