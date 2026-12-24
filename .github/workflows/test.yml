@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Wrong argument gives exit code 2
+        shell: pwsh
+        run: |
+          ./build/Release/mouse-rate.exe --seconds 0
+          if ($LASTEXITCODE -ne 2) { exit 1 }
+          exit 0
