@@ -6,7 +6,9 @@ A small Windows console program that measures how many times per second a mouse 
 
 The box of a mouse may say 1000 Hz, but the setting in its software, a wireless connection or Windows can lower that. mouse-rate counts the reports that really reach a program.
 
-**On Windows 11 the result can be too low.** Windows 11 [limits how many mouse messages background programs get](https://blogs.windows.com/windowsdeveloper/2023/05/26/delivering-delightful-performance-for-more-than-one-billion-users-worldwide/), and mouse-rate counts as one, because its window is invisible and never has the focus. A high result shows that the mouse can do it. A low result does not prove that the mouse is slow.
+**On Windows 11 the result can be too low.** Windows 11 [limits how many mouse messages background programs get](https://blogs.windows.com/windowsdeveloper/2023/05/26/delivering-delightful-performance-for-more-than-one-billion-users-worldwide/), and mouse-rate counts as one, because its window is invisible and never has the focus.
+
+**A result near 125 Hz on Windows 11 is usually this limit and says nothing about the mouse.** Microsoft does not give a number in that post. On the one Windows 11 PC where this was checked, almost all reports arrived about 8 ms apart, which is 125 Hz, although the cursor moved much more often. A 1000 Hz mouse can therefore be shown as 125 Hz. The program prints a note next to such a result.
 
 ## Build
 

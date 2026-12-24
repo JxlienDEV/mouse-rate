@@ -144,6 +144,11 @@ int main(int argc, char* argv[]) {
     std::printf("Typical rate:  %.0f Hz\n", stats.typicalHz);
     std::printf("Average rate:  %.0f Hz while moving\n", stats.averageHz);
     std::printf("Standard rate: %d Hz is the closest\n", stats.nearestHz);
+    if (stats.nearestHz == 125) {
+        // Without this the user would take the limit for the rate of the mouse.
+        std::printf("               On Windows 11 this is usually the limit for background\n"
+                    "               programs and says nothing about the mouse.\n");
+    }
     std::printf("Regular:       %.0f %% of the intervals are within 20 %% of the typical one\n",
                 stats.regularPercent);
     printHistogram(intervals);
