@@ -25,11 +25,13 @@ The program is then `build\Release\mouse-rate.exe`. It is a single file that als
 
 ## Usage
 
+In the same PowerShell window, still in the `mouse-rate` folder:
+
 ```
-mouse-rate.exe [--seconds N]
+.\build\Release\mouse-rate.exe --seconds 10
 ```
 
-It measures for 5 seconds, or for `N` seconds from 1 to 60. Move the mouse quickly in circles during that time. A mouse only sends a report when it has moved, so slow movement gives a lower rate.
+`--seconds` is optional and takes a number from 1 to 60. Without it the program measures for 5 seconds. Move the mouse quickly in circles during that time. A mouse only sends a report when it has moved, so slow movement gives a lower rate.
 
 Example of the output. The numbers are made up to show the format, they are not a measurement:
 
