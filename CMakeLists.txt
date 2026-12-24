@@ -13,3 +13,5 @@ add_compile_options(/W4 /WX)
 enable_testing()
 add_executable(test-stats tests/test_stats.cpp src/stats.cpp)
 add_test(NAME stats COMMAND test-stats)
+
+add_executable(mouse-rate src/main.cpp src/stats.cpp)
