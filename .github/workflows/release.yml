@@ -1,0 +1,26 @@
+name: Release
+
+# Runs when a version tag like v1.0.0 is pushed.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Create the release with the program and its checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/Release
+          sha256sum mouse-rate.exe > mouse-rate.exe.sha256
+          gh release create "$GITHUB_REF_NAME" mouse-rate.exe mouse-rate.exe.sha256 --title "mouse-rate $GITHUB_REF_NAME" --notes "Windows program, no installation needed. The .sha256 file contains its checksum. Windows may show a warning because the program is not signed."

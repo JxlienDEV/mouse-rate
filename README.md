@@ -8,6 +8,16 @@ The box of a mouse may say 1000 Hz, but the setting in its software, a wireless 
 
 While it measures, a small window has to stay in front. My first version ran without a window and showed about 125 Hz on Windows 11, although the cursor moved much more often. The reason is that Windows 11 [limits how many mouse messages background programs get](https://blogs.windows.com/windowsdeveloper/2023/05/26/delivering-delightful-performance-for-more-than-one-billion-users-worldwide/).
 
+## Download
+
+The finished program is on the [releases page](https://github.com/JxlienDEV/mouse-rate/releases/latest). Open a terminal in the folder with `mouse-rate.exe` and start it:
+
+```
+.\mouse-rate.exe
+```
+
+Windows may show a warning because the program is not signed. GitHub Actions builds it from the code in this repository.
+
 ## Build
 
 You need Visual Studio 2022 with "Desktop development with C++" and its component "C++ CMake tools for Windows". Open the "Developer PowerShell for VS 2022":
